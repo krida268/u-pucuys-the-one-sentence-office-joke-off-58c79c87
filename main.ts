@@ -1,2 +1,6 @@
-const { mkdirSync, writeFileSync } = await import("node:fs"); const { join } = await import("node:path"); const punchline = "The office fridge says to label your food, so my yogurt now has a name, a backstory, and legal representation.";
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output"; mkdirSync(outDir, { recursive: true }); writeFileSync(join(outDir, "entry.txt"), punchline, "utf8");
+import { mkdirSync as mkDirKevin, writeFileSync as wrFileKevin } from "node:fs";
+const outDirKevin = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const jokeKevin =
+  "I named our printer 'Kevin' as a joke, and now Kevin has an employee ID, a parking spot, and a better attendance record than me.";
+mkDirKevin(outDirKevin, { recursive: true });
+wrFileKevin(`${outDirKevin}/entry.txt`, jokeKevin + "\n");
